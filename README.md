@@ -41,7 +41,7 @@ grape -h
 ```
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;You should see the following:
 ```zsh
-usage: grape [-h] [--version] -i INPUT_FILEPATH -o OUTPUT_DIRECTORY -c CONTROL_COLUMNS [CONTROL_COLUMNS ...] -t TARGET_GENE_FILE [-p OUTPUT_PREFIX] [--min-reads MIN_READS] [--pseudocount PSEUDOCOUNT] [--target-columns TARGET_COLUMNS [TARGET_COLUMNS ...]][--no-mean-replicates] [--no-groupby-targets] [--nonessential-gene-file NONESSENTIAL_GENE_FILE] [--query-gene-file QUERY_GENE_FILE] [--genepair-del GENEPAIR_DEL] [--fit-intercept] [--half-window-size HALF_WINDOW_SIZE] [--monotone-filter]
+usage: grape [-h] [--version] -i INPUT_FILEPATH -o OUTPUT_DIRECTORY -c CONTROL_COLUMNS [CONTROL_COLUMNS ...] -t TARGET_GENE_FILE [-p OUTPUT_PREFIX] [--min-reads MIN_READS] [--pseudocount PSEUDOCOUNT] [--target-columns TARGET_COLUMNS [TARGET_COLUMNS ...]][--no-mean-replicates] [--no-groupby-targets] [--nonessential-gene-file NONESSENTIAL_GENE_FILE] [--genepair-del GENEPAIR_DEL] [--fit-intercept] [--half-window-size HALF_WINDOW_SIZE] [--monotone-filter]
 
 Run GRAPE
 
@@ -92,7 +92,7 @@ A plain text file with **one gene per line**, listing the target genes to includ
 | `-i`, `--input-filepath`   | Input read count file                                         |
 | `-o`, `--output-directory` | Output directory path                                         |
 | `-c`, `--control-columns`  | Space-separated list of control columns (e.g., T0 replicates) |
-| `-t`, `--target-gene-file` | Path to target gene list file (excluding control genes)       |
+| `-t`, `--target-gene-file` | Path to target gene list file (excluding control genes), with one unique gene per line. For asymmetric library designs, combine your query and target gene lists into this single file, removing any duplicate genes.       |
 
 ## Optional Arguments
 | Argument                   | Description                                          | Default |
@@ -104,11 +104,12 @@ A plain text file with **one gene per line**, listing the target genes to includ
 | `--no-mean-replicates`     | Disable averaging across replicates                  | `False` |
 | `--no-groupby-targets`     | Disable grouping by target gene                      | `False` |
 | `--nonessential-gene-file` | Path to nonessential/reference gene list for mode-centering. If not provided, mode-centering is performed using the full fold-change distribution.      | `None` |
-| `--query-gene-file`        | Path to query gene list                              | `None` |
 | `--genepair-del`           | Delimiter for gene pairs                             | `"_"` |
 | `--fit-intercept`          | Fit intercept in regression                          |`False`|
-| `--half-window-size`       | Half window size for local variance, If set to 0, a global variance is calculated instead of a local one. The half-window size must NOT exceed the total number of pairwise constructs. |`500`|
+| `--half-window-size`       | Half-window size for local variance estimation. If set to `0`, a global variance is calculated instead of a local one. As a practical guideline, set this to ~1–2% of the total number of gene pairs in the library. Must NOT exceed the total number of pairwise constructs. See note below. | `500` |
 | `--monotone-filter`        | Apply monotonic filter to local std deviations       |`False`|
+
+> **Choosing `--half-window-size`:** Genetic interaction variance is not constant across the range of expected fold changes, so GRAPE estimates local variance using a sliding window of gene pairs (ordered by expected FC). Smaller windows better capture local variance but are noisier; larger windows are more stable but may smooth over real local structure. For more detail, see the *Empirical Bayes Z-score normalization* subsection of the Methods (under *GRAPE*) in the accompanying paper.
 
 
 ## Output Files 

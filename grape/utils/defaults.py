@@ -25,9 +25,6 @@ DEFAULT_NO_GROUPBY_TARGETS: bool = False
 DEFAULT_NONESSENTIAL_GENE_FILE: str = None
 """Path to nonessential/reference gene list"""
 
-DEFAULT_QUERY_GENE_FILE: str = None
-"""Path to query gene list"""
-
 DEFAULT_GENEPAIR_DEL: str = '_'
 """Default delimiter for separating gene pairs in index names"""
 

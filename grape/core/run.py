@@ -28,9 +28,6 @@ def run(args: Namespace) -> None:
     
     # 03: load target gene list
     target_gene_list = load_genelist(args.target_gene_file)
-    if args.query_gene_file is not None:
-        query_genes = load_genelist(args.query_gene_file)
-        target_gene_list = list(set(target_gene_list + query_genes))
 
     # 04: run regression
     predictor, obs = make_predictor_matrix(modecenter_meanfc, target_gene_list, args.genepair_del)

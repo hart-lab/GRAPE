@@ -39,8 +39,6 @@ def __main__():
                                 'by target gene', default=DEFAULT_NO_GROUPBY_TARGETS)
     optional_group.add_argument('--nonessential-gene-file', type=str, help='Path to nonessential/' \
                                 'reference gene list', default=DEFAULT_NONESSENTIAL_GENE_FILE)
-    optional_group.add_argument('--query-gene-file', type=str, required=False, help='Path to query ' \
-                                'gene list', default=DEFAULT_QUERY_GENE_FILE)
     optional_group.add_argument('--genepair-del', type=str, required=False, help = 'Delimiter used ' \
                                 'to separate gene pairs in index names.', default=DEFAULT_GENEPAIR_DEL)
     optional_group.add_argument('--fit-intercept', action='store_true', help = 'Whether to fit the ' \

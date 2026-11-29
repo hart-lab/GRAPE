@@ -1,4 +1,5 @@
 # GRAPE
+[![DOI](https://zenodo.org/badge/github/978360308.svg)](https://doi.org/10.5281/zenodo.24663066)
 GRAPE: Genetic interaction Regression Analysis of Pairwise Effects is a tool for analyzing genetic interaction scores from dual-gene CRISPR multiplex screens using regression modeling.
 
 ### Dependencies
